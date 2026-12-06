@@ -55,6 +55,15 @@ Repository = "https://github.com/toxifly/unity-mcp.git"
 mcp-for-unity = "main:main"
 unity-mcp = "cli.main:main"
 
+# The resolution settings Server/uv.lock was produced with. Pinned here so `uv run --locked`
+# accepts the lock on every machine instead of depending on a global uv config.
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.uv.exclude-newer-package]
+certifi = false
+pip = false
+
 [build-system]
 requires = ["setuptools>=64.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
